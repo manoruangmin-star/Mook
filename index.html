@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mook Day • Birthday Weekend</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Poppins,sans-serif;
+background:linear-gradient(180deg,#fffdf8,#f8f4ee);
+color:#333;
+
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+
+}
+
+.card{
+
+background:white;
+padding:60px;
+border-radius:30px;
+max-width:900px;
+width:100%;
+box-shadow:0 20px 60px rgba(0,0,0,.08);
+
+}
+
+h1{
+
+font-family:"Cormorant Garamond",serif;
+font-size:72px;
+font-weight:700;
+letter-spacing:3px;
+
+}
+
+h2{
+
+font-size:22px;
+font-weight:300;
+margin-top:10px;
+color:#9a7b4f;
+
+}
+
+.date{
+
+margin-top:25px;
+font-size:18px;
+letter-spacing:4px;
+
+}
+
+button{
+
+margin-top:45px;
+padding:15px 40px;
+border:none;
+background:#b58a54;
+color:white;
+font-size:18px;
+border-radius:40px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#926b3f;
+transform:translateY(-3px);
+
+}
+
+.timeline{
+
+max-width:900px;
+margin:80px auto;
+padding:20px;
+
+}
+
+.day{
+
+margin-bottom:60px;
+
+}
+
+.day h3{
+
+font-family:"Cormorant Garamond",serif;
+font-size:42px;
+margin-bottom:25px;
+color:#b58a54;
+
+}
+
+.item{
+
+display:flex;
+gap:25px;
+padding:18px 0;
+border-left:2px solid #d6b382;
+padding-left:25px;
+margin-left:15px;
+
+}
+
+.time{
+
+width:120px;
+font-weight:600;
+color:#9c7a49;
+
+}
+
+.detail{
+
+flex:1;
+
+}
+
+.footer{
+
+padding:80px 20px;
+text-align:center;
+font-size:24px;
+font-family:"Cormorant Garamond",serif;
+color:#8a6d46;
+
+}
+
+.fade{
+
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+
+}
+
+.fade.show{
+
+opacity:1;
+transform:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="hero">
+
+<div class="card fade">
+
+<div style="font-size:22px;">🎂 You're Invited 🎂</div>
+
+<h1>MOOK DAY</h1>
+
+<h2>Birthday Weekend Celebration</h2>
+
+<div class="date">
+10 – 11 JULY 2026
+</div>
+
+<button onclick="document.getElementById('schedule').scrollIntoView({behavior:'smooth'})">
+View Itinerary
+</button>
+
+</div>
+
+</section>
+
+<section id="schedule" class="timeline">
+
+<div class="day fade">
+
+<h3>Friday • 10 July</h3>
+
+<div class="item">
+<div class="time">5:00 PM</div>
+<div class="detail">
+🏨 Check-in<br>
+Aiden Surawong Hotel
+</div>
+</div>
+
+<div class="item">
+<div class="time">6:39 PM</div>
+<div class="detail">
+🍷 Birthday Dinner<br>
+Chenin
+</div>
+</div>
+
+<div class="item">
+<div class="time">9:00 PM</div>
+<div class="detail">
+✨ Relax & Celebrate
+</div>
+</div>
+
+</div>
+
+<div class="day fade">
+
+<h3>Saturday • 11 July</h3>
+
+<div class="item">
+<div class="time">7:00 AM</div>
+<div class="detail">
+☀️ Breakfast Together
+</div>
+</div>
+
+<div class="item">
+<div class="time">10:00 AM</div>
+<div class="detail">
+💆 Wellness Time<br>
+Massage @ Harnn
+</div>
+</div>
+
+<div class="item">
+<div class="time">11:30 AM</div>
+<div class="detail">
+🧳 Check Out
+</div>
+</div>
+
+<div class="item">
+<div class="time">12:30 PM</div>
+<div class="detail">
+🍽 Lunch Together<br>
+• PRYM Brunch & Bar<br>
+• Ama Local Noodle<br>
+• น้ำเงี้ยวสีลม
+</div>
+</div>
+
+<div class="item">
+<div class="time">3:00 PM</div>
+<div class="detail">
+☕ Coffee Time<br>
+F.I.X Neilson Hays
+</div>
+</div>
+
+<div class="item">
+<div class="time">4:00 PM</div>
+<div class="detail">
+🎮 Cave Fantasy
+</div>
+</div>
+
+<div class="item">
+<div class="time">5:30 PM</div>
+<div class="detail">
+🌇 Song Wat Walk
+</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="footer fade">
+
+Your presence is the best birthday gift 🤍
+
+</div>
+
+<script>
+
+const observer = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+})
+
+});
+
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
